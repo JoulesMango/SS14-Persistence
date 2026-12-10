@@ -4,6 +4,24 @@
   name: windoor
   description: It's a window and a sliding door. Wow!
 
+- type: entity
+  id: WindoorCenter
+  parent: Windoor
+  name: centered windoor
+  components:
+  - type: Sprite
+    offset: 0, 0.39
+  - type: Fixtures
+    fixtures:
+      fix1:
+        shape:
+          !type:PhysShapeAabb
+          bounds: "-0.5,-0.1,0.5,0.1"
+        density: 1500
+        mask:
+        - FullTileMask
+        layer:
+        - GlassLayer
 #- type: entity
 #  id: WindoorSecure
 #  parent: BaseSecureWindoor
