@@ -73,6 +73,7 @@
   - type: BlockWeather
   - type: StructureLeak # Persistence
     messages: StructureLeakMessages
+    sprite: _Persistence14/Structures/walls/window-cracks.rsi
 
 - type: entity
   parent: [ BaseWindowStructure, StructureHealthBarrier ]

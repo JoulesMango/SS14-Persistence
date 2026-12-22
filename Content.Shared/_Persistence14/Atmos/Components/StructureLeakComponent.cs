@@ -8,8 +8,14 @@ namespace Content.Shared._Persistence14.Atmos.Components;
 [RegisterComponent, NetworkedComponent, AutoGenerateComponentState(raiseAfterAutoHandleState: true)]
 public sealed partial class StructureLeakComponent : Component
 {
+
+    [DataField("sprite", required: true)] public string Sprite = default!;
+
     [AutoNetworkedField]
     public bool Leaking;
+
+    [DataField]
+    public bool LeakCollision = false;
 
     /// <summary>
     /// ID of the <see cref="LocalizedDatasetPrototype"/> containing messages to display if the structure is leaking or not.
@@ -24,4 +30,5 @@ public sealed partial class StructureLeakComponent : Component
     /// </summary>
     [DataField]
     public SoundSpecifier BreakSound = new SoundCollectionSpecifier("MetalBreak");
+
 }

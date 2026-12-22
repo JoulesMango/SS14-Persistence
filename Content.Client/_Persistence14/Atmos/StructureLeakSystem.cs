@@ -1,6 +1,8 @@
+using System.Linq;
 using Content.Client.IconSmoothing;
 using Content.Shared._Persistence14.Atmos.Components;
 using Robust.Client.GameObjects;
+using Robust.Shared.Utility;
 
 namespace Content.Client._Persistence14.Atmos;
 
@@ -8,7 +10,6 @@ public sealed partial class StructureLeakSystem : EntitySystem
 {
     [Dependency] private readonly IconSmoothSystem _smooth = default!;
     [Dependency] private readonly SpriteSystem _sprite = default!;
-
     public override void Initialize()
     {
         base.Initialize();
@@ -40,24 +41,24 @@ public sealed partial class StructureLeakSystem : EntitySystem
             return;
 
         var sprite = (uid, args.Sprite);
+
         if (_sprite.LayerMapTryGet(sprite, "leaking", out var layerIndex, false))
-            _sprite.LayerSetVisible(sprite, layerIndex, component.Leaking);
+        {
+            _sprite.RemoveLayer(sprite, layerIndex, false);
+        }
 
-
-        MoveLeakLayerToTop(uid, args.Sprite);
-    }
-
-    private void MoveLeakLayerToTop(EntityUid uid, SpriteComponent sprite)
-    {
-        var entity = (uid, sprite);
-        if (!_sprite.LayerMapTryGet(entity, "leaking", out var layerIndex, false) ||
-            layerIndex == sprite.LayerData.Count - 1 ||
-            !_sprite.RemoveLayer(entity, layerIndex, out var layer, false) ||
-            layer == null)
+        if (!component.Leaking)
             return;
 
-        var newLayerIndex = _sprite.AddLayer(entity, layer);
-        _sprite.LayerMapSet(entity, "leaking", newLayerIndex);
+        var index = args.Sprite.AllLayers.Count() - 1;
+        var newLayer = _sprite.AddLayer(
+            uid,
+            new SpriteSpecifier.Rsi(
+                new(component.Sprite),
+                "DamageLeak"
+            ),
+            index
+        );
+        _sprite.LayerMapSet(uid, "leaking", newLayer);
     }
-
 }

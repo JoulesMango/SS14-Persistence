@@ -58,13 +58,6 @@
   components:
   - type: Occluder # Breaks on diagonal walls
 # PERSI change START - Damage visuals & leaks for walls!
-  - type: Sprite
-    sprite: _Persistence14/Structures/walls/wall_damage.rsi
-    layers:
-    - state: DamageLeak
-      sprite: _Persistence14/Structures/walls/wall_damage.rsi
-      visible: false
-      map: [ "leaking" ]
   - type: Appearance # Damage visuals for normal walls
   - type: ExaminableDamage
     messages: StructureDamageMessages
@@ -80,6 +73,7 @@
   - type: StructureLeak
     leakThreshold: 0.50
     messages: StructureLeakMessages
+    sprite: _Persistence14/Structures/walls/wall_damage.rsi
 # PERSI change END
   - type: PlacementReplacement
     key: walls
@@ -87,15 +81,6 @@
     pylons:
     - Door
     - Firelock
-
-
-- type: entity
-  abstract: true
-  parent: BaseWall
-  id: BaseAsteroidWall
-  components:
-  - type: StructureLeak
-    breakSound: /Audio/Effects/break_stone.ogg
 
 - type: entity
   abstract: true

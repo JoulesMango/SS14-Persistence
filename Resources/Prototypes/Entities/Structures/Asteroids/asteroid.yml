@@ -1,0 +1,305 @@
+#TODO: Someone should probably move the ore vein prototypes into their own file, or otherwise split this up in some way. This should not be 1.5k lines long.
+
+# Anyway
+# See WallRock variants for the remappings.
+
+- type: entity
+  abstract: true
+  parent: BaseStructureWall
+  id: BaseAsteroidWall
+  components:
+  - type: Icon
+    sprite: Structures/Walls/Asteroids/iron-rock.rsi
+    state: rock
+  - type: Sprite
+    sprite: Structures/Walls/Asteroids/iron-rock.rsi
+    layers:
+    - state: rock
+    - map: [ "enum.EdgeLayer.South" ]
+      state: south
+    - map: [ "enum.EdgeLayer.East" ]
+      state: east
+    - map: [ "enum.EdgeLayer.North" ]
+      state: north
+    - map: [ "enum.EdgeLayer.West" ]
+      state: west
+  - type: Appearance # Damage visuals for asteroids
+  - type: ExaminableDamage
+  - type: Occluder # Breaks on diagonal walls
+    messages: StructureDamageMessages
+  - type: StructureLeak
+    breakSound: /Audio/Effects/break_stone.ogg
+    leakThreshold: 0.5
+    messages: StructureLeakMessages
+    leakCollision: true
+    sprite: _Persistence14/Structures/walls/asteroid-cracks.rsi
+  - type: DamageVisuals
+    thresholds: [5, 10, 20]
+    damageDivisor: 5
+    trackAllDamage: true
+    damageOverlay:
+      sprite: _Persistence14/Structures/walls/asteroid-cracks.rsi
+  - type: Transform
+    noRot: true
+  - type: SmoothEdge
+  - type: MiningScannerViewable
+  - type: Damageable
+    damageModifierSet: Rock
+  - type: Injurable
+    damageContainer: StructuralInorganic
+  - type: IconSmooth
+    key: walls
+    mode: NoSprite
+
+- type: entity
+  abstract: true
+  id: BaseRockOre
+  parent: BaseAsteroidWall
+  components:
+  - type: Sprite
+    sprite: Structures/Walls/Asteroids/iron-rock.rsi
+    layers:
+    - state: rock
+    - map: [ "enum.EdgeLayer.South" ]
+      state: south
+    - map: [ "enum.EdgeLayer.East" ]
+      state: east
+    - map: [ "enum.EdgeLayer.North" ]
+      state: north
+    - map: [ "enum.EdgeLayer.West" ]
+      state: west
+    - state: debug
+      visible: false
+      sprite: Structures/Walls/Asteroids/ore-veins.rsi
+      map: [ "enum.MiningScannerVisualLayers.Overlay"]
+  - type: OreVeinVisuals
+    sprite: Structures/Walls/Asteroids/ore-veins.rsi
+    state: debug
+
+
+#region Gibbonite
+
+- type: entity
+  abstract: true
+  id: BaseRockGibtonite
+  suffix: Gibtonite
+  components:
+  - type: Sprite
+    layers:
+    - state: rock
+    - map: [ "enum.EdgeLayer.South" ]
+      state: south
+    - map: [ "enum.EdgeLayer.East" ]
+      state: east
+    - map: [ "enum.EdgeLayer.North" ]
+      state: north
+    - map: [ "enum.EdgeLayer.West" ]
+      state: west
+    - state: gibtonite_inactive
+      visible: false
+      sprite: Structures/Walls/Asteroids/ore-veins.rsi
+      map: [ "enum.MiningScannerVisualLayers.Overlay", "gib" ]
+  - type: Appearance
+  - type: GenericVisualizer
+    visuals:
+      enum.Trigger.TriggerVisuals.VisualState:
+        "gib":
+          Primed:
+            state: gibtonite_active
+            shader: unshaded
+            visible: true
+          Unprimed:
+            state: gibtonite_inactive
+            visible: false
+  - type: TimerTrigger
+    examinable: false
+    beepInterval: 0.4
+    beepSound:
+      collection: GlassCrack
+  - type: RandomTimerTrigger
+    min: 8
+    max: 10
+  - type: ExplodeOnTrigger
+    keysIn:
+    - timer
+  - type: Explosive
+    explosionType: DemolitionCharge
+    totalIntensity: 450
+    intensitySlope: 2.5
+    maxIntensity: 10
+    canCreateVacuum: false
+  - type: Destructible
+    thresholds:
+    - trigger:
+        !type:DamageTrigger
+        damage: 3
+      behaviors:
+      - !type:TimerStartBehavior
+      - !type:PlaySoundBehavior
+        sound:
+          collection: GlassBreak
+    - trigger:
+        !type:DamageTrigger
+        damage: 500 # you have to really smack it for it to manually detonate. re-examine once defusal exists
+      behaviors:
+      - !type:DoActsBehavior
+        acts: ["Destruction"]
+      - !type:TriggerBehavior
+        keyOut: timer # explode immediately
+
+#endregion
+#region Asteroid rock
+
+- type: entity
+  id: AsteroidRock
+  parent: [BaseAsteroidWall, StructureHealthAsteroid]
+  name: asteroid rock
+  description: A rocky asteroid.
+  components:
+  - type: Icon
+    sprite: Structures/Walls/Asteroids/rock-asteroid.rsi
+  - type: Sprite
+    sprite: Structures/Walls/Asteroids/rock-asteroid.rsi
+  - type: Fixtures
+    fixtures:
+      fix1:
+        shape:
+          !type:PhysShapeAabb
+          bounds: "-0.5,-0.5,0.5,0.5"
+        mask:
+        - FullTileMask
+        layer:
+        - WallLayer
+        density: 2000
+
+- type: entity
+  id: AsteroidRockMining
+  parent: AsteroidRock
+  name: asteroid rock
+  suffix: higher ore yield .33
+  description: An asteroid.
+  components:
+  - type: OreVein
+    oreChance: 0.33
+    oreRarityPrototypeId: RandomOreDistributionStandard
+#endregion
+#region ironrock
+
+- type: entity
+  id: IronRock
+  parent: [BaseAsteroidWall, StructureHealthWallStrong]
+  name: ironrock
+  suffix: Low Ore Yield
+  description: A rocky asteroid.
+  components:
+  - type: Icon
+    sprite: Structures/Walls/Asteroids/iron-rock.rsi
+  - type: Sprite
+    sprite: Structures/Walls/Asteroids/iron-rock.rsi
+
+- type: entity
+  id: IronRockMining
+  parent: IronRock
+  name: ironrock
+  suffix: higher ore yield
+  description: An asteroid.
+  components:
+  - type: OreVein
+    oreChance: 0.33
+    oreRarityPrototypeId: RandomOreDistributionStandard
+
+- type: entity
+  id: IronSandstoneMining
+  parent: IronRock
+  name: ironsandstone
+  suffix: higher ore yield
+  components:
+  - type: OreVein
+    oreChance: 0.33
+    oreRarityPrototypeId: RandomOreDistributionStandard
+
+#endregion
+#region rock
+
+- type: entity
+  id: WallRock
+  parent: BaseAsteroidWall
+  name: rock
+  suffix: planetmap
+  components:
+  - type: SoundOnGather
+  - type: Gatherable
+    toolWhitelist:
+      tags:
+      - Pickaxe
+  - type: Icon
+    sprite: Structures/Walls/Asteroids/rock.rsi
+  - type: Sprite
+    sprite: Structures/Walls/Asteroids/rock.rsi
+
+#endregion
+#region basalt
+
+- type: entity
+  id: WallRockBasalt
+  name: basalt
+  parent: [BaseAsteroidWall, StructureHealthWallWeak]
+  components:
+  - type: Icon
+    sprite: Structures/Walls/Asteroids/basalt.rsi
+  - type: Sprite
+    sprite: Structures/Walls/Asteroids/basalt.rsi
+
+#endregion
+#region ice rock
+
+- type: entity
+  id: WallRockSnow
+  name: loose ice wall
+  parent: [BaseAsteroidWall, StructureHealthWallStrong]
+  components:
+  - type: Icon
+    sprite: Structures/Walls/Asteroids/ice-rock.rsi
+  - type: Sprite
+    sprite: Structures/Walls/Asteroids/ice-rock.rsi
+
+#endregion
+#region Sandstone
+
+- type: entity
+  id: WallRockSand
+  name: sandstone
+  parent: [ BaseAsteroidWall, StructureHealthAsteroid ]
+  components:
+  - type: Icon
+    sprite: Structures/Walls/Asteroids/sandstone.rsi
+  - type: Sprite
+    sprite: Structures/Walls/Asteroids/sandstone.rsi
+
+#endregion
+#region Chromite
+
+- type: entity
+  id: WallRockChromite
+  name: chromite
+  parent: [BaseAsteroidWall, StructureHealthAsteroid]
+  components:
+  - type: Icon
+    sprite: Structures/Walls/Asteroids/chromite.rsi
+  - type: Sprite
+    sprite: Structures/Walls/Asteroids/chromite.rsi
+
+#endregion
+#region andesite
+
+- type: entity
+  id: WallRockAndesite
+  name: andesite
+  parent: [BaseAsteroidWall, StructureHealthBarrierStrong]
+  components:
+  - type: Icon
+    sprite: Structures/Walls/Asteroids/andesite.rsi
+  - type: Sprite
+    sprite: Structures/Walls/Asteroids/andesite.rsi
+
+#endregion

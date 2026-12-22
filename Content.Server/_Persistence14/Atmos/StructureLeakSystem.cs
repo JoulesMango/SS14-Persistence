@@ -28,7 +28,7 @@ public sealed partial class StructureLeakSystem : EntitySystem
     [SubscribeLocalEvent]
     public void PreventCollide(Entity<StructureLeakComponent> ent, ref PreventCollideEvent args)
     {
-        if (ent.Comp.Leaking && HasComp<ProjectileComponent>(args.OtherEntity))
+        if (ent.Comp.Leaking && HasComp<ProjectileComponent>(args.OtherEntity) && !ent.Comp.LeakCollision)
             args.Cancelled = true;
     }
 
@@ -62,7 +62,9 @@ public sealed partial class StructureLeakSystem : EntitySystem
 
     public void TryLeak(Entity<DamageableComponent> damage)
     {
-        if (!TryComp<StructureLeakComponent>(damage.Owner, out var structureLeak) || !_destructible.TryGetDestroyedAt(damage.Owner, out var destroyedAt) || !TryComp<AirtightComponent>(damage.Owner, out var airtight))
+        if (!TryComp<StructureLeakComponent>(damage.Owner, out var structureLeak) ||
+        !_destructible.TryGetDestroyedAt(damage.Owner, out var destroyedAt) ||
+        !TryComp<AirtightComponent>(damage.Owner, out var airtight))
             return;
 
         if (_damageable.GetTotalDamage(damage.Owner) > destroyedAt * structureLeak.LeakThreshold)

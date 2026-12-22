@@ -89,6 +89,7 @@
     resistance: 1
   - type: StructureLeak # Persistence
     messages: StructureLeakMessages
+    sprite: _Persistence14/Structures/walls/asteroid-cracks.rsi
 
 - type: entity
   parent: PlasmaWindow

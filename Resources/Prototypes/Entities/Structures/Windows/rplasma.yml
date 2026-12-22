@@ -47,6 +47,7 @@
     price: 132
   - type: StructureLeak # Persistence
     messages: StructureLeakMessages
+    sprite: _Persistence14/Structures/walls/asteroid-cracks.rsi
 
 - type: entity
   parent: [BaseDeltaPressureReinforcedPlasmaQuarter, BaseWindowStructureDirectional, BaseRCDResistant, StructureHealthBarrier]

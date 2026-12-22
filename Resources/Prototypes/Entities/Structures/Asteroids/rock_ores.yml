@@ -1,0 +1,300 @@
+- type: entity
+  parent: [ BaseRockGibtonite, WallRock ]
+  id: WallRockGibtonite
+  components:
+  - type: Sprite
+    sprite: Structures/Walls/Asteroids/rock.rsi
+    layers:
+    - state: rock
+    - map: [ "enum.EdgeLayer.South" ]
+      state: south
+    - map: [ "enum.EdgeLayer.East" ]
+      state: east
+    - map: [ "enum.EdgeLayer.North" ]
+      state: north
+    - map: [ "enum.EdgeLayer.West" ]
+      state: west
+    - state: gibtonite_inactive
+      visible: false
+      sprite: Structures/Walls/Asteroids/ore-veins.rsi
+      map: [ "enum.MiningScannerVisualLayers.Overlay", "gib" ]
+
+- type: entity
+  id: WallRockCoal
+  parent: [ WallRock, BaseRockOre ]
+  description: An ore vein rich with coal.
+  suffix: Coal
+  components:
+  - type: EntityRemap
+    mask:
+      AsteroidRock: AsteroidRockCoal
+      WallRockBasalt: WallRockBasaltCoal
+      WallRockChromite: WallRockChromiteCoal
+      WallRockSand: WallRockSandCoal
+      WallRockSnow: WallRockSnowCoal
+  - type: OreVein
+    oreChance: 1.0
+    currentOre: OreCoal
+  - type: OreVeinVisuals
+    state: coal
+
+- type: entity
+  id: WallRockGold
+  parent: [ WallRock, BaseRockOre ]
+  description: An ore vein rich with gold.
+  suffix: Gold
+  components:
+  - type: EntityRemap
+    mask:
+      AsteroidRock: AsteroidRockGold
+      WallRockBasalt: WallRockBasaltGold
+      WallRockChromite: WallRockChromiteGold
+      WallRockSand: WallRockSandGold
+      WallRockSnow: WallRockSnowGold
+  - type: OreVein
+    oreChance: 1.0
+    currentOre: OreGold
+  - type: OreVeinVisuals
+    state: gold
+
+- type: entity
+  id: WallRockDiamond
+  parent: [ WallRock, BaseRockOre ]
+  description: An ore vein rich with diamonds.
+  suffix: Diamond
+  components:
+  - type: OreVein
+    oreChance: 1.0
+    currentOre: OreDiamond
+  - type: OreVeinVisuals
+    state: diamond
+
+- type: entity
+  id: WallRockPlasma
+  parent: [ WallRock, BaseRockOre ]
+  description: An ore vein rich with plasma.
+  suffix: Plasma
+  components:
+  - type: EntityRemap
+    mask:
+      AsteroidRock: AsteroidRockPlasma
+      WallRockBasalt: WallRockBasaltPlasma
+      WallRockChromite: WallRockChromitePlasma
+      WallRockSand: WallRockSandPlasma
+      WallRockSnow: WallRockSnowPlasma
+  - type: OreVein
+    oreChance: 1.0
+    currentOre: OrePlasma
+  - type: OreVeinVisuals
+    state: phoron
+
+- type: entity
+  id: WallRockQuartz
+  parent: [ WallRock, BaseRockOre ]
+  description: An ore vein rich with quartz.
+  suffix: Quartz
+  components:
+  - type: EntityRemap
+    mask:
+      AsteroidRock: AsteroidRockQuartz
+      WallRockBasalt: WallRockBasaltQuartz
+      WallRockChromite: WallRockChromiteQuartz
+      WallRockSand: WallRockSandQuartz
+      WallRockSnow: WallRockSnowQuartz
+  - type: OreVein
+    oreChance: 1.0
+    currentOre: OreSpaceQuartz
+  - type: OreVeinVisuals
+    state: quartz
+
+- type: entity
+  id: WallRockSilver
+  parent: [ WallRock, BaseRockOre ]
+  description: An ore vein rich with silver.
+  suffix: Silver
+  components:
+  - type: EntityRemap
+    mask:
+      AsteroidRock: AsteroidRockSilver
+      WallRockBasalt: WallRockBasaltSilver
+      WallRockChromite: WallRockChromiteSilver
+      WallRockSand: WallRockSandSilver
+      WallRockSnow: WallRockSnowSilver
+  - type: OreVein
+    oreChance: 1.0
+    currentOre: OreSilver
+  - type: OreVeinVisuals
+    state: silver
+
+# Yes I know it drops steel but we may get smelting at some point
+- type: entity
+  id: WallRockIron
+  parent: [ WallRock, BaseRockOre ]
+  description: An ore vein rich with iron.
+  suffix: Iron
+  components:
+  - type: EntityRemap
+    mask:
+      AsteroidRock: AsteroidRockIron
+      WallRockBasalt: WallRockBasaltIron
+      WallRockChromite: WallRockChromiteIron
+      WallRockSand: WallRockSandIron
+      WallRockSnow: WallRockSnowIron
+  - type: OreVein
+    oreChance: 1.0
+    currentOre: OreSteel
+  - type: OreVeinVisuals
+    state: tin
+
+- type: entity
+  id: WallRockUranium
+  parent: [ WallRock, BaseRockOre ]
+  description: An ore vein rich with uranium.
+  suffix: Uranium
+  components:
+  - type: EntityRemap
+    mask:
+      AsteroidRock: AsteroidRockUranium
+      WallRockBasalt: WallRockBasaltUranium
+      WallRockChromite: WallRockChromiteUranium
+      WallRockSand: WallRockSandUranium
+      WallRockSnow: WallRockSnowUranium
+  - type: OreVein
+    oreChance: 1.0
+    currentOre: OreUranium
+  - type: OreVeinVisuals
+    state: uranium
+
+
+- type: entity
+  id: WallRockBananium
+  parent: [ WallRock, BaseRockOre ]
+  description: An ore vein rich with bananium.
+  suffix: Bananium
+  components:
+  - type: EntityRemap
+    mask:
+      AsteroidRock: AsteroidRockBananium
+      WallRockBasalt: WallRockBasaltBananium
+      WallRockChromite: WallRockChromiteBananium
+      WallRockSand: WallRockSandBananium
+      WallRockSnow: WallRockSnowBananium
+  - type: OreVein
+    oreChance: 1.0
+    currentOre: OreBananium
+  - type: OreVeinVisuals
+    state: bananium
+
+- type: entity
+  id: WallRockArtifactFragment
+  parent: [ WallRock, BaseRockOre ]
+  description: A rock wall. What's that sticking out of it?
+  suffix: Artifact Fragment
+  components:
+  - type: EntityRemap
+    mask:
+      AsteroidRock: AsteroidRockArtifactFragment
+      WallRockBasalt: WallRockBasaltArtifactFragment
+      WallRockChromite: WallRockChromiteArtifactFragment
+      WallRockSand: WallRockSandArtifactFragment
+      WallRockSnow: WallRockSnowArtifactFragment
+  - type: OreVein
+    oreChance: 1.0
+    currentOre: OreArtifactFragment
+  - type: OreVeinVisuals
+    state: artifact_fragment
+
+- type: entity
+  id: WallRockSalt
+  parent: [ WallRock, BaseRockOre ]
+  description: An ore vein rich with salt.
+  suffix: Salt
+  components:
+  - type: EntityRemap
+    mask:
+      AsteroidRock: AsteroidRockSalt
+      WallRockBasalt: WallRockBasaltSalt
+      WallRockChromite: WallRockChromiteSalt
+      WallRockSand: WallRockSandSalt
+      WallRockSnow: WallRockSnowSalt
+  - type: OreVein
+    oreChance: 1.0
+    currentOre: OreSalt
+  - type: OreVeinVisuals
+    state: salt
+
+- type: entity
+  id: WallRockCopper
+  parent: [ WallRock, BaseRockOre ]
+  description: An ore vein rich with copper.
+  suffix: Copper
+  components:
+  - type: EntityRemap
+    mask:
+      AsteroidRock: AsteroidRockCopper
+      WallRockBasalt: WallRockBasaltCopper
+      WallRockChromite: WallRockChromiteCopper
+      WallRockSand: WallRockSandCopper
+      WallRockSnow: WallRockSnowCopper
+  - type: OreVein
+    oreChance: 1.0
+    currentOre: OreCopper
+  - type: OreVeinVisuals
+    state: copper
+
+- type: entity
+  id: WallRockAluminum
+  parent: [ WallRock, BaseRockOre ]
+  description: An ore vein rich with aluminum.
+  suffix: Aluminum
+  components:
+  - type: EntityRemap
+    mask:
+      AsteroidRock: AsteroidRockAluminum
+      WallRockBasalt: WallRockBasaltAluminum
+      WallRockChromite: WallRockChromiteAluminum
+      WallRockSand: WallRockSandAluminum
+      WallRockSnow: WallRockSnowAluminum
+  - type: OreVein
+    oreChance: 1.0
+    currentOre: OreAluminum
+  - type: OreVeinVisuals
+    state: lead
+
+- type: entity
+  id: WallRockTin
+  parent: [ WallRock, BaseRockOre ]
+  description: An ore vein rich with tin.
+  suffix: Tin
+  components:
+  - type: EntityRemap
+    mask:
+      AsteroidRock: AsteroidRockTin
+      WallRockBasalt: WallRockBasaltTin
+      WallRockChromite: WallRockChromiteTin
+      WallRockSand: WallRockSandTin
+      WallRockSnow: WallRockSnowTin
+  - type: OreVein
+    oreChance: 1.0
+    currentOre: OreTin
+  - type: OreVeinVisuals
+    state: platinum
+
+- type: entity
+  id: WallRockTitanium
+  parent: [ WallRock, BaseRockOre ]
+  description: An ore vein rich with titanium.
+  suffix: Titanium
+  components:
+  - type: EntityRemap
+    mask:
+      AsteroidRock: AsteroidRockTitanium
+      WallRockBasalt: WallRockBasaltTitanium
+      WallRockChromite: WallRockChromiteTitanium
+      WallRockSand: WallRockSandTitanium
+      WallRockSnow: WallRockSnowTitanium
+  - type: OreVein
+    oreChance: 1.0
+    currentOre: OreTitanium
+  - type: OreVeinVisuals
+    state: marble

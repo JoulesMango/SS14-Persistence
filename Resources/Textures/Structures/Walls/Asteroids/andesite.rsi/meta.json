@@ -1,0 +1,26 @@
+{
+    "version": 1,
+    "license": "CC-BY-SA-3.0",
+    "copyright": "ironrock taken from /vg/station at commit https://github.com/vgstation-coders/vgstation13/commit/02b9f6894af4419c9f7e699a22c402b086d8067e, refactor made by JoulesMango(Github) =]",
+    "size": {
+        "x": 32,
+        "y": 32
+    },
+    "states": [
+        {
+            "name": "rock"
+        },
+        {
+            "name": "south"
+        },
+        {
+            "name": "east"
+        },
+        {
+            "name": "north"
+        },
+        {
+            "name": "west"
+        }
+    ]
+}

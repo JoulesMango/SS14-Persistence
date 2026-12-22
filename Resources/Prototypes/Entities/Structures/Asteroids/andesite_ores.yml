@@ -1,0 +1,187 @@
+
+- type: entity
+  parent: [ BaseRockGibtonite, WallRockAndesite ]
+  id: WallRockAndesiteGibtonite
+  components:
+  - type: Sprite
+    sprite: Structures/Walls/Asteroids/andesite.rsi
+    layers:
+    - state: rock
+    - map: [ "enum.EdgeLayer.South" ]
+      state: south
+    - map: [ "enum.EdgeLayer.East" ]
+      state: east
+    - map: [ "enum.EdgeLayer.North" ]
+      state: north
+    - map: [ "enum.EdgeLayer.West" ]
+      state: west
+    - state: gibtonite_inactive
+      visible: false
+      sprite: Structures/Walls/Asteroids/ore-veins.rsi
+      map: [ "enum.MiningScannerVisualLayers.Overlay", "gib" ]
+
+- type: entity
+  id: WallRockAndesiteCoal
+  parent: [ WallRockAndesite, BaseRockOre ]
+  description: An ore vein rich with coal.
+  suffix: Coal
+  components:
+  - type: OreVein
+    currentOre: OreCoal
+  - type: OreVeinVisuals
+    state: coal
+
+- type: entity
+  id: WallRockAndesiteGold
+  parent: [ WallRockAndesite, BaseRockOre ]
+  description: An ore vein rich with gold.
+  suffix: Gold
+  components:
+  - type: OreVein
+    currentOre: OreGold
+  - type: OreVeinVisuals
+    state: gold
+
+- type: entity
+  id: WallRockAndesiteDiamond
+  parent: [ WallRockAndesite, BaseRockOre ]
+  description: An ore vein rich with diamonds.
+  suffix: Diamond
+  components:
+  - type: OreVein
+    currentOre: OreDiamond
+  - type: OreVeinVisuals
+    state: diamond
+
+- type: entity
+  id: WallRockAndesitePlasma
+  parent: [ WallRockAndesite, BaseRockOre ]
+  description: An ore vein rich with plasma.
+  suffix: Plasma
+  components:
+  - type: OreVein
+    currentOre: OrePlasma
+  - type: OreVeinVisuals
+    state: phoron
+
+- type: entity
+  id: WallRockAndesiteQuartz
+  parent: [ WallRockAndesite, BaseRockOre ]
+  description: An ore vein rich with quartz.
+  suffix: Quartz
+  components:
+  - type: OreVein
+    currentOre: OreSpaceQuartz
+  - type: OreVeinVisuals
+    state: quartz
+
+- type: entity
+  id: WallRockAndesiteSilver
+  parent: [ WallRockAndesite, BaseRockOre ]
+  description: An ore vein rich with silver.
+  suffix: Silver
+  components:
+  - type: OreVein
+    currentOre: OreSilver
+  - type: OreVeinVisuals
+    state: silver
+
+- type: entity
+  id: WallRockAndesiteIron
+  parent: [ WallRockAndesite, BaseRockOre ]
+  description: An ore vein rich with iron.
+  suffix: Iron
+  components:
+  - type: OreVein
+    currentOre: OreSteel
+  - type: OreVeinVisuals
+    state: tin
+
+- type: entity
+  id: WallRockAndesiteUranium
+  parent: [ WallRockAndesite, BaseRockOre ]
+  description: An ore vein rich with uranium.
+  suffix: Uranium
+  components:
+  - type: OreVein
+    currentOre: OreUranium
+  - type: OreVeinVisuals
+    state: uranium
+
+- type: entity
+  id: WallRockAndesiteBananium
+  parent: [ WallRockAndesite, BaseRockOre ]
+  description: An ore vein rich with bananium.
+  suffix: Bananium
+  components:
+  - type: OreVein
+    currentOre: OreBananium
+  - type: OreVeinVisuals
+    state: bananium
+
+- type: entity
+  id: WallRockAndesiteArtifactFragment
+  parent: [ WallRockAndesite, BaseRockOre ]
+  description: A rock wall. What's that sticking out of it?
+  suffix: Artifact Fragment
+  components:
+  - type: OreVein
+    currentOre: OreArtifactFragment
+  - type: OreVeinVisuals
+    state: artifact_fragment
+
+- type: entity
+  id: WallRockAndesiteSalt
+  parent: [ WallRockAndesite, BaseRockOre ]
+  description: An ore vein rich with salt.
+  suffix: Salt
+  components:
+  - type: OreVein
+    currentOre: OreSalt
+  - type: OreVeinVisuals
+    state: salt
+
+- type: entity
+  id: WallRockAndesiteCopper
+  parent: [ WallRockAndesite, BaseRockOre ]
+  description: An ore vein rich with copper.
+  suffix: Copper
+  components:
+  - type: OreVein
+    currentOre: OreCopper
+  - type: OreVeinVisuals
+    state: copper
+
+- type: entity
+  id: WallRockAndesiteAluminum
+  parent: [ WallRockAndesite, BaseRockOre ]
+  description: An ore vein rich with aluminum.
+  suffix: Aluminum
+  components:
+  - type: OreVein
+    currentOre: OreAluminum
+  - type: OreVeinVisuals
+    state: lead
+
+- type: entity
+  id: WallRockAndesiteTin
+  parent: [ WallRockAndesite, BaseRockOre ]
+  description: An ore vein rich with tin.
+  suffix: Tin
+  components:
+  - type: OreVein
+    currentOre: OreTin
+  - type: OreVeinVisuals
+    state: platinum
+
+- type: entity
+  id: WallRockAndesiteTitanium
+  parent: [ WallRockAndesite, BaseRockOre ]
+  description: An ore vein rich with titanium.
+  suffix: Titanium
+  components:
+  - type: OreVein
+    oreChance: 1.0
+    currentOre: OreTitanium
+  - type: OreVeinVisuals
+    state: titanium
